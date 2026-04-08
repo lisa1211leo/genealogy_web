@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>谱牒学世系信息提取工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📜 谱牒学世系信息提取工具</h1>
+            <p>基于 V3.0 规则引擎 | 提取 → 推算 → 可视化</p>
+        </header>
+
+        <div class="main-grid">
+            <!-- 左侧：原始文献输入 -->
+            <div class="panel">
+                <div class="panel-header">
+                    <span>📄 原始文献</span>
+                    <button id="clearInputBtn" class="btn-small">清空</button>
+                </div>
+                <textarea id="rawText" placeholder="粘贴族谱、碑文或历史文献片段..."></textarea>
+                <div class="panel-actions">
+                    <button id="sendToAIBtn" class="btn-primary">📤 发送给 AI 提取</button>
+                    <button id="loadExampleBtn" class="btn-secondary">📂 加载示例</button>
+                </div>
+                <div class="info-hint">
+                    💡 提示：点击发送后，将提示词+原文复制到 AI 对话框，把返回的 JSON 粘贴到中间面板
+                </div>
+            </div>
+
+            <!-- 中间：Lite JSON 编辑 -->
+            <div class="panel">
+                <div class="panel-header">
+                    <span>🔧 Lite JSON（AI 提取结果）</span>
+                    <div>
+                        <button id="formatJsonBtn" class="btn-small">格式化</button>
+                        <button id="validateJsonBtn" class="btn-small">验证</button>
+                    </div>
+                </div>
+                <textarea id="liteJson" placeholder='{"meta": {...}, "人物": [...], "枚举列表": [...], "断层声明": [...]}'></textarea>
+                <div class="panel-actions">
+                    <button id="runEngineBtn" class="btn-primary">⚙️ 运行推算引擎</button>
+                    <button id="exportJsonBtn" class="btn-secondary">💾 导出 JSON</button>
+                </div>
+                <div id="jsonStatus" class="status-msg"></div>
+            </div>
+
+            <!-- 右侧：最终表格 -->
+            <div class="panel">
+                <div class="panel-header">
+                    <span>📊 最终世系表格</span>
+                    <div>
+                        <button id="copyTableBtn" class="btn-small">复制</button>
+                        <button id="exportCsvBtn" class="btn-small">导出 CSV</button>
+                    </div>
+                </div>
+                <div id="tableContainer" class="table-container">
+                    <div class="placeholder">点击「运行推算引擎」生成表格</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部：AI 响应日志 -->
+        <div class="log-section">
+            <div class="log-header">
+                <span>📋 AI 响应日志</span>
+                <button id="clearLogBtn" class="btn-small">清空</button>
+            </div>
+            <div id="logContent" class="log-content">
+                <div class="log-entry system">✅ 工具已就绪，等待操作...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="genealogy_engine.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
